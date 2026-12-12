@@ -6,31 +6,52 @@ R = √(x2 – x1)2 + (у2 – y1)2
 Для хранения данных о каждом наборе точек следует использовать по два список: первый
 список для хранения абсцисс, второй — для хранения ординат."""
 
+import random
+
 import math
 
 n = int(input('Введи количество точек: '))
 
 x = []
+
 y = []
 
 i = 0
+
 while i < n:
-    x.append(float(input('Введи координату X: ')))
-    y.append(float(input('Введи координату Y: ')))
+
+    x.append(random.randint(-100, 100))
+
+    y.append(random.randint(-100, 100))
+
     i += 1
 
-bx = float(input('Введи координату X точки B: '))
-by = float(input('Введи координату Y точки B: '))
+print('Координаты точек: ')
+
+for i in range(n):
+
+    print(x[i], y[i])
+
+bx = random.randint(-100, 100)
+
+by = random.randint(-100, 100)
+
+print('Координаты точки B: ', bx, by)
 
 r = math.sqrt((x[0] - bx) ** 2 + (y[0] - by) ** 2)
+
 k = 0
 
 for i in range(1, n):
+
     d = math.sqrt((x[i] - bx) ** 2 + (y[i] - by) ** 2)
 
     if d < r:
+
         r = d
+
         k = i
 
 print('Ближайшая точка: ', x[k], y[k])
+
 print('Расстояние до точки B: ', r)
